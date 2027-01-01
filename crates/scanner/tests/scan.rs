@@ -22,8 +22,14 @@ fn tree() -> tempfile::TempDir {
 fn starts_sends_parents_first_and_finishes_last() {
     let t = tree();
     let ev = run(t.path());
-    assert!(matches!(ev.first(), Some(ScanEvent::Started { .. })));
-    assert!(matches!(ev.last(), Some(ScanEvent::Finished { files: 2, errors: 0, at }) if *at > 1_700_000_000));
+    let Some(ScanEvent::Started { method, .. }) = ev.first() else { panic!("no start: {:?}", ev.first()) };
+    let Some(ScanEvent::Finished { files, errors, at }) = ev.last() else { panic!("no finish: {:?}", ev.last()) };
+    assert_eq!(*files, 2);
+    // With admin rights the file table is read, and its damaged records are counted for the whole drive.
+    if *method == ScanMethod::FolderWalk {
+        assert_eq!(*errors, 0);
+    }
+    assert!(*at > 1_700_000_000);
     let mut seen = std::collections::HashSet::new();
     for (_, e) in rows(&ev) {
         assert!(e.id == 0 || seen.contains(&e.parent), "child before parent");
