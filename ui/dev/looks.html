@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Every look</title>
+<style>
+body { margin: 0; display: grid; grid-template-columns: repeat(2, 640px); gap: 6px; background: #000; }
+div { width: 640px; height: 400px; overflow: hidden; }
+iframe { width: 1280px; height: 800px; border: 0; transform: scale(0.5); transform-origin: 0 0; }
+</style>
+<script type="module">
+// One at a time, because the frames share localStorage. ?bg=color leaves out the stand-in desktop.
+const params = new URLSearchParams(location.search)
+const ground = params.get("bg") ?? "both"
+const wall = params.get("wall") ?? ""
+for (const look of ['sunset', 'candy', 'ocean', 'meadow', 'grape', 'calm']) {
+  const box = document.body.appendChild(document.createElement('div'))
+  const frame = box.appendChild(document.createElement('iframe'))
+  frame.src = `./app.html?look=${look}&bg=${ground}&wall=${wall}`
+  await new Promise((done) => { frame.onload = () => setTimeout(done, 900) })
+}
+document.title = 'Ready'
+</script></html>

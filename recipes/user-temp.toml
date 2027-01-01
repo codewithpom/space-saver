@@ -1,0 +1,8 @@
+id = "user-temp"
+name = "old temporary files"
+summary = "Temporary files untouched for two days or more. Programs make new ones as needed."
+tier = "safe"
+paths = ["%TEMP%"]
+contents_only = true
+min_age_days = 2
+restore = "Not recoverable. Programs create new temporary files when they need them."

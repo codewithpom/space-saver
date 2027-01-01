@@ -1,0 +1,21 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+contracts.workspace = true
+cleaner = { path = "../cleaner" }
+index = { path = "../index" }
+mcp = { path = "../mcp" }
+recipes = { path = "../recipes" }
+scanner = { path = "../scanner" }
+store = { path = "../store" }
+serde.workspace = true
+serde_json.workspace = true
+windows.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

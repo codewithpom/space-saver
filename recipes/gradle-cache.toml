@@ -1,0 +1,6 @@
+id = "gradle-cache"
+name = "Gradle build cache"
+summary = "Libraries and build data Gradle downloaded. Builds download them again."
+tier = "review"
+paths = ["%USERPROFILE%/.gradle/caches"]
+restore = "Downloaded again on the next Gradle build, which is slower the first time."

@@ -1,0 +1,8 @@
+id = "uv-cache"
+name = "uv package cache"
+summary = "Packages uv downloaded before. They download again when needed."
+tier = "safe"
+paths = ["%LOCALAPPDATA%/uv/cache"]
+command = ["uv", "cache", "clean"]
+restore = "Automatic on the next uv sync or uv pip install."
+skip_if_running = ["uv.exe"]

@@ -1,0 +1,17 @@
+[package]
+name = "cleaner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+contracts.workspace = true
+thiserror.workspace = true
+trash.workspace = true
+uuid.workspace = true
+windows.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

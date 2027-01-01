@@ -1,0 +1,91 @@
+/* Neutrals, accent and blooms come from the chosen look (app/looks.ts), which sets --dark-* and --light-*.
+   The values here are the fallbacks. Amber means "selected for cleanup" only. */
+:root {
+  color-scheme: dark light;
+  --bg: var(--dark-bg, #1c1626); --text: var(--dark-text, #f6f1f9); --text-2: #c3b7cc; --amber-text: #f5b14c;
+  --glass: var(--dark-glass, rgb(22 16 30 / 62%)); --glass-solid: var(--dark-solid, #2a2136); --edge: rgb(246 241 249 / 16%); --hover: rgb(246 241 249 / 9%);
+  --tile-recent: #27455e; --tile-months: #35617f; --tile-half-year: #8dbbd3; --tile-year: #cfe6f2; --tile-selected: #f5b14c;
+  --on-dark-tile: #ffffff; --on-light-tile: #13212e; --on-amber: #13212e;
+  /* Kinds of file, on the map and in its legend. Mirrored in treemap/colors.ts. */
+  --kind-media: #7a60c0; --kind-code: #2f7d61; --kind-archive: #a94b6e; --kind-document: #2c7d92; --kind-system: #4267a8; --kind-other: #6a5f78; --kind-folder: #4e405a;
+  /* Tools that findings belong to. */
+  --family-js: #4cb48c; --family-python: #6c95e0; --family-rust: #dd7a9c; --family-other: #a48de6; --family-temp: #a294b0;
+  /* The accent is for actions, focus, progress and switches that are on. */
+  --accent: var(--dark-accent, #ff9d8f); --on-accent: var(--dark-on-accent, #160f1c); --done: var(--dark-done, #a8f5cd); --problem: var(--dark-problem, #ffd2d2); --on-problem: #3a0a0a;
+  --cover: var(--dark-cover, 0.8); --hoods: var(--dark-hoods, var(--kind-folder)); --window-tint: var(--dark-window-tint, rgb(28 22 38 / 46%));
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --radius: 22px; --radius-small: 12px;
+  --shine: rgb(255 255 255 / 10%); --shadow: 0 8px 24px rgb(0 0 0 / 22%); --quick: 140ms; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: var(--light-bg, #fbf5f8); --text: var(--light-text, #231a2e); --text-2: #56496a; --amber-text: #7a4600;
+    --glass: var(--light-glass, rgb(255 250 252 / 66%)); --glass-solid: var(--light-solid, #fefcfd); --edge: rgb(35 26 46 / 13%); --hover: rgb(35 26 46 / 6%);
+    --kind-media: #ab95e4; --kind-code: #63bd9a; --kind-archive: #e28ba8; --kind-document: #68bccf; --kind-system: #82a2dc; --kind-other: #d8d0e0; --kind-folder: #c9bfd3;
+    --family-js: #2f8a68; --family-python: #3f69b8; --family-rust: #b04d72; --family-other: #7459bd; --family-temp: #6d5f82;
+    --accent: var(--light-accent, #b3322c); --on-accent: var(--light-on-accent, #ffffff); --done: var(--light-done, #07422a); --problem: var(--light-problem, #7d1212); --on-problem: #ffffff;
+    --cover: var(--light-cover, 0.8); --hoods: var(--light-hoods, var(--kind-folder)); --window-tint: var(--light-window-tint, rgb(251 245 248 / 46%));
+    --shine: rgb(255 255 255 / 70%); --shadow: 0 8px 24px rgb(60 30 80 / 12%);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); font-variant-numeric: tabular-nums; }
+/* Secondary text is stronger on window glass, where the desktop behind is unknown. */
+.desktop { --text-2: var(--dark-text-soft, #e6deec); }
+@media (prefers-color-scheme: light) { .desktop { --text-2: var(--light-text-soft, #362c45); } }
+
+/* Only the top bar, the findings panel, and menus may use this. Solid unless the window is glass. */
+.glass { background: var(--glass-solid); border: 1px solid var(--edge); border-radius: var(--radius); box-shadow: inset 0 1px 0 var(--shine), var(--shadow); }
+.desktop .glass { background: var(--glass); }
+/* A menu lies over the map, so it stays nearly solid and blurs what is under it. */
+.glass.menu, .desktop .glass.menu { background: color-mix(in srgb, var(--glass-solid) 94%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.zooming .glass.menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .glass, .desktop .glass, .glass.menu, .desktop .glass.menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-solid); }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+input, textarea { caret-color: var(--accent); }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent; }
+select, select option { color: var(--text); }
+select option { background: var(--glass-solid); }
+
+/* The app's own background: the look's colors over the whole window, as on its swatch. One fixed layer
+   of gradients, so it costs no memory and nothing while idle. */
+@property --bloom-a { syntax: '<color>'; inherits: false; initial-value: transparent; }
+@property --bloom-b { syntax: '<color>'; inherits: false; initial-value: transparent; }
+@property --bloom-c { syntax: '<color>'; inherits: false; initial-value: transparent; }
+@property --bloom-d { syntax: '<color>'; inherits: false; initial-value: transparent; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  --bloom-a: var(--dark-bloom-1, #ff6f61);
+  --bloom-b: var(--dark-bloom-2, #f0509c);
+  --bloom-c: var(--dark-bloom-3, #8a55e6);
+  --bloom-d: var(--dark-bloom-4, #c9459c);
+  background-color: var(--bloom-c);
+  background-image:
+    radial-gradient(85% 100% at 10% 5%, var(--bloom-a), transparent 75%),
+    radial-gradient(70% 90% at 92% 12%, var(--bloom-b), transparent 75%),
+    radial-gradient(70% 80% at 5% 100%, var(--bloom-d), transparent 75%);
+  transition: --bloom-a 400ms, --bloom-b 400ms, --bloom-c 400ms, --bloom-d 400ms, opacity 400ms;
+}
+@media (prefers-color-scheme: light) {
+  body::before {
+    --bloom-a: var(--light-bloom-1, #ff7a5c);
+    --bloom-b: var(--light-bloom-2, #ff5fae);
+    --bloom-c: var(--light-bloom-3, #9d6bff);
+    --bloom-d: var(--light-bloom-4, #f46fc4);
+  }
+}
+/* Over the desktop the colors let only a hint of it through. */
+.desktop body::before { opacity: var(--cover); }
+.desktop[data-background='color'] body::before { opacity: 1; }
+.desktop[data-background='desktop'] body::before { opacity: 1; background-image: none; background-color: var(--window-tint); }
+/* While the window moves, nothing behind it is sampled: same colors, fully opaque, at once. */
+.desktop.moving body::before { opacity: 1; transition: none; }
+.desktop.moving[data-background='desktop'] body::before { background-color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { body::before { transition: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  body::before, .desktop body::before { opacity: 1; background-color: var(--bg); background-image: none; }
+}

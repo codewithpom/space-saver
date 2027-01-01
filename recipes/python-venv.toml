@@ -1,0 +1,7 @@
+id = "python-venv"
+name = "Python virtual environments"
+summary = "Python packages installed for one project. Recreate them from the project's requirements."
+tier = "review"
+folder_names = [".venv", "venv"]
+sibling_files = ["pyproject.toml", "requirements.txt"]
+restore = "Create the environment again and reinstall the packages."

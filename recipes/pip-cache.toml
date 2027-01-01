@@ -1,0 +1,7 @@
+id = "pip-cache"
+name = "pip download cache"
+summary = "Packages pip downloaded before. They download again when needed."
+tier = "safe"
+paths = ["%LOCALAPPDATA%/pip/Cache"]
+restore = "Automatic on the next pip install."
+skip_if_running = ["pip.exe"]

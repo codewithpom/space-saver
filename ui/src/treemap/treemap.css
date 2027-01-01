@@ -1,0 +1,33 @@
+.treemap { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.treemap-surface { position: absolute; inset: 0; user-select: none; }
+.treemap-surface:focus-visible { outline-offset: -2px; }
+.treemap-surface canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.treemap-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.treemap-error { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 10px 16px; background: var(--glass-solid); border: 1px solid var(--edge); border-radius: var(--radius-small); }
+
+.treemap-tip { position: absolute; display: grid; max-width: 280px; padding: 6px 10px; translate: 12px 12px; pointer-events: none; overflow-wrap: anywhere; background: var(--glass-solid); border: 1px solid var(--edge); border-radius: var(--radius-small); font-size: 12px; }
+.treemap-tip-left { translate: calc(-100% - 12px) 12px; }
+.treemap-tip-up { translate: 12px calc(-100% - 12px); }
+.treemap-tip-left.treemap-tip-up { translate: calc(-100% - 12px) calc(-100% - 12px); }
+
+.treemap-fallback { display: flex; flex-direction: column; background: var(--glass-solid); }
+.treemap-fallback .treemap-surface { position: static; padding: 0 12px; }
+.treemap-fallback .treemap-status { padding: 0 12px; color: var(--text-2); }
+.treemap-fallback .treemap-error { position: static; translate: none; margin: 0 12px; }
+.treemap-fallback .treemap-list { flex: 1; min-height: 0; }
+
+.treemap-list, .treemap-list ul { margin: 0; padding: 0; list-style: none; }
+.treemap-list { width: 100%; height: 100%; overflow: auto; padding: 8px; background: var(--glass-solid); border: 1px solid var(--edge); border-radius: var(--radius-small); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 28%, transparent) transparent; }
+.treemap-list ul { padding-left: 20px; }
+.treemap-list li:focus { outline: none; }
+.treemap-list li:focus-visible > .treemap-row { outline: 2px solid var(--text); outline-offset: -2px; }
+.treemap-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--radius-small); }
+.treemap-row:hover { background: var(--hover); }
+.treemap-highlighted { outline: 2px solid var(--text); outline-offset: -2px; }
+li[aria-selected='true'] > .treemap-row { background: color-mix(in srgb, var(--tile-selected) 18%, transparent); }
+.treemap-list input { accent-color: var(--tile-selected); }
+.treemap-list button { font: inherit; color: var(--text); background: none; border: 1px solid var(--edge); border-radius: var(--radius-small); cursor: pointer; }
+.treemap-list .treemap-twist { flex: none; width: 22px; border: 0; }
+.treemap-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.treemap-meta { color: var(--text-2); font-size: 12px; }
+.treemap-note { padding: 4px 8px; color: var(--text-2); }

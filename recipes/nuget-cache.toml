@@ -1,0 +1,6 @@
+id = "nuget-cache"
+name = ".NET package cache"
+summary = "Packages .NET downloaded for projects. Builds download them again."
+tier = "review"
+paths = ["%USERPROFILE%/.nuget/packages"]
+restore = "Downloaded again on the next dotnet restore or build."

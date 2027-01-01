@@ -1,0 +1,7 @@
+id = "node-modules"
+name = "node_modules folders"
+summary = "Packages a project installed. npm, pnpm, or yarn put them back."
+tier = "review"
+folder_names = ["node_modules"]
+sibling_files = ["package.json"]
+restore = "Run npm install, pnpm install, or yarn in the project folder."

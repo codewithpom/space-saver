@@ -1,0 +1,6 @@
+id = "npm-cache"
+name = "npm download cache"
+summary = "Packages npm downloaded before. They download again when needed."
+tier = "safe"
+paths = ["%LOCALAPPDATA%/npm-cache/_cacache"]
+restore = "Automatic on the next npm install."

@@ -1,0 +1,6 @@
+id = "cargo-registry"
+name = "Cargo crate downloads"
+summary = "Crate source code cargo downloaded. Builds download them again."
+tier = "review"
+paths = ["%USERPROFILE%/.cargo/registry"]
+restore = "Downloaded again on the next cargo build."

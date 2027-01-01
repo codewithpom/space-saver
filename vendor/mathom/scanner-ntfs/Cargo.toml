@@ -1,0 +1,46 @@
+[package]
+name = "mathom-scanner-ntfs"
+version = "0.2.3"
+edition = "2024"
+rust-version.workspace = true
+license = "MIT"
+
+[features]
+# Byte parsing + tree assembly are portable pure code, always compiled (and
+# unit-testable on any OS). `mft-backend` adds the Windows volume I/O that
+# feeds them; off by default so the app opts in explicitly. `oracle-tests`
+# pulls the `mft` crate purely as a test-time parity oracle — never a runtime
+# dependency of the shipped scanner (see plan.md).
+default = []
+mft-backend = ["dep:windows"]
+
+[dependencies]
+crossbeam-channel = "0.5.15"
+mathom-core = { version = "0.2.3", path = "../core" }
+mathom-scanner = { version = "0.2.3", path = "../scanner" }
+rayon = "1.12.0"
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62.2", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_Threading",
+    "Win32_Security",
+] }
+
+
+
+
+[[example]]
+name = "mft_scan"
+required-features = ["mft-backend"]
+
+[[example]]
+name = "dump_mft"
+required-features = ["mft-backend"]
+
+[[example]]
+name = "read_probe"
+required-features = ["mft-backend"]

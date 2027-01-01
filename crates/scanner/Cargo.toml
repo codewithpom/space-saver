@@ -1,0 +1,25 @@
+[package]
+name = "scanner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+contracts.workspace = true
+mathom-core.workspace = true
+mathom-scanner.workspace = true
+mathom-scanner-ntfs.workspace = true
+ntfs-reader.workspace = true
+interprocess.workspace = true
+postcard.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+windows.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[[bin]]
+name = "space-saver-helper"
+path = "src/main.rs"

@@ -1,0 +1,6 @@
+id = "npx-cache"
+name = "npx tool cache"
+summary = "Tools npx downloaded to run once. They download again when needed."
+tier = "review"
+paths = ["%LOCALAPPDATA%/npm-cache/_npx"]
+restore = "Downloaded again the next time npx runs the tool."

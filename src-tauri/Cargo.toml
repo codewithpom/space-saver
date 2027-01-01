@@ -1,0 +1,24 @@
+[package]
+name = "space-saver"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Fast disk cleaner for developers, with Claude built in"
+
+[build-dependencies]
+tauri-build = "2.8.1"
+
+[dependencies]
+app = { path = "../crates/app" }
+contracts.workspace = true
+claude-link = { path = "../crates/claude-link" }
+mcp = { path = "../crates/mcp" }
+windows = { workspace = true, features = ["Win32_UI_Controls"] }
+serde.workspace = true
+serde_json.workspace = true
+tauri = "2.13.1"
+tauri-plugin-single-instance = "2"
+# The versions Tauri already uses, for the window's memory target.
+webview2-com = "0.39"
+windows-core = "0.62"

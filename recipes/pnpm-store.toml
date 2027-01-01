@@ -1,0 +1,6 @@
+id = "pnpm-store"
+name = "pnpm package store"
+summary = "Packages pnpm saved for reuse across projects. Installs download them again."
+tier = "review"
+paths = ["%LOCALAPPDATA%/pnpm/store", "%SCAN_DRIVE%/.pnpm-store"]
+restore = "Downloaded again on the next pnpm install."

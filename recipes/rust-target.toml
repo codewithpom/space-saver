@@ -1,0 +1,7 @@
+id = "rust-target"
+name = "Rust build output (target folders)"
+summary = "Files cargo builds from the source code. Building again recreates them."
+tier = "review"
+folder_names = ["target"]
+sibling_files = ["Cargo.toml"]
+restore = "Run cargo build to recreate them. It can take a while."
